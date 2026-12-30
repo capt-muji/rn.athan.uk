@@ -16,7 +16,7 @@ A script exits non-zero with `BUILD-<NAME> FAILED: <reason>` on any failed step.
 2. It creates its worktree at the commit, or moves the worktree there. A worktree with tracked changes refuses the move.
 3. It links the main checkout's `node_modules` when the two `yarn.lock` files are identical. `build-mock.zsh` installs its own when they differ.
 4. It writes the worktree's `.env` from the committed `.env.example`, without the lines that the script injects.
-5. It runs `expo prebuild --clean`, then the toolchain: Gradle on Android, `pod install` and `xcodebuild` on iOS.
+5. It runs `expo prebuild`, then the toolchain: Gradle on Android, `pod install` and `xcodebuild` on iOS. `build-mock.zsh` adds `--clean` when a prebuild input changed since the last build. The other two scripts always add it.
 6. It verifies the artefact and writes the report.
 
 ## The inputs from outside the repository
