@@ -1,5 +1,7 @@
 #!/bin/zsh
 : "${ATHAN_BUNDLE_ID:?set locally - the real bundle id is never committed}"
+: "${ATHAN_EAS_PROJECT_ID:?set locally - the project id is never committed}"
+: "${ATHAN_DEBUG_CERT_SHA256:?set locally - the certificate digest is never committed}"
 # build-prod.zsh <commit-or-branch> <out.apk>
 #
 # Builds the owner's LOCAL production Android release APK of Athan: EXPO_PUBLIC_ENV=prod, so the
@@ -20,7 +22,7 @@ SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 BT=$SDK/build-tools/37.0.0
 PKG=${ATHAN_BUNDLE_ID}
 EXPECTED_VC=1000000
-EXPECTED_CERT=fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c
+EXPECTED_CERT=$ATHAN_DEBUG_CERT_SHA256
 
 fail() { print -u2 -- "\nBUILD-PROD FAILED: $*"; exit 1; }
 say() { print -- "== $*"; }
@@ -36,7 +38,7 @@ SECONDS=0
 [[ $OUT == *.apk ]] || fail "output must end in .apk: $OUT"
 case $OUT in (/tmp/*|/private/tm[p]/*|$REPO/*) fail "output must not be under /tmp or inside the repo: $OUT";; esac
 case $WT in (/tmp/*|/private/tm[p]/*|$REPO/*) fail "worktree must not be under /tmp or inside the repo: $WT";; esac
-[[ -x $BT/aapt && -x $BT/apksigner ]] || fail "aapt or apksigner missing in $BT"
+[[ -x $BT/aapt2 && -x $BT/apksigner ]] || fail "aapt2 or apksigner missing in $BT"
 export ANDROID_HOME=$SDK
 [[ -n ${JAVA_HOME:-} ]] || export JAVA_HOME=$(/usr/libexec/java_home -v 17) || fail "no JDK 17"
 mkdir -p $LOGS ${OUT:h} ${WT:h} || fail "cannot create $LOGS"
@@ -49,12 +51,12 @@ export EXPO_PUBLIC_ENV=prod CI=1 EXPO_NO_TELEMETRY=1
 # them into the git-ignored native project; the app group must match the provisioning profile.
 BUNDLE=${ATHAN_BUNDLE_ID}
 GROUP=group.${ATHAN_BUNDLE_ID}
-EAS_ID=feadd49a-8467-4860-95c5-8ae0c8bc119b
+EAS_ID=$ATHAN_EAS_PROJECT_ID
 export EXPO_APP_ID=$PKG EXPO_BUNDLE_ID=$BUNDLE EXPO_APP_GROUP=$GROUP EXPO_EAS_PROJECT_ID=$EAS_ID
 export EXPO_PUBLIC_ANDROID_PACKAGE=$PKG EXPO_PUBLIC_IOS_BUNDLE_ID=$BUNDLE
 
-others=$(pgrep -fl 'GradleWrapperMain.*assemble|export:embed|react-native-xcode' 2>/dev/null)
-[[ -z $others ]] || fail "another Android build or bundler is running; it shares node_modules:\n$others"
+others=$(pgrep -fl 'GradleWrapperMain.*assemble' 2>/dev/null)
+[[ -z $others ]] || fail "another Gradle build is running: two share the build dirs under node_modules:\n$others"
 
 SHA=$(git -C $REPO rev-parse --verify --quiet "$REF^{commit}") || fail "'$REF' does not resolve to a commit"
 SUBJECT=$(git -C $REPO log -1 --format='%h %s' $SHA)
@@ -101,7 +103,7 @@ grep -q '^BUILD SUCCESSFUL' $LOGS/$NAME.gradle.log || fail "gradle exited 0 with
 [[ -s $APK_BUILT ]] || fail "gradle succeeded but $APK_BUILT is missing"
 cp $APK_BUILT $OUT || fail "cannot copy the APK to $OUT"
 
-badging=${${(M)${(f)"$($BT/aapt dump badging $OUT 2>/dev/null)"}:#package:*}[1]:-}
+badging=${${(M)${(f)"$($BT/aapt2 dump badging $OUT 2>/dev/null)"}:#package:*}[1]:-}
 re="name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'"
 [[ $badging =~ $re ]] || fail "cannot parse badging: $badging"
 [[ $match[1] == $PKG && $match[2] == $EXPECTED_VC && $match[3] == $APP_VERSION ]] \
