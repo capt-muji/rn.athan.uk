@@ -1,6 +1,6 @@
 # ADR-013: The prayer-times release integration (the design record of Step 1)
 
-**Status:** Proposed. Section J carries the ten owner decisions. Each one has a working answer and no owner's answer.
+**Status:** Accepted by delegation on 2026-12-30. Section J carries the ten owner decisions. Each answer is the recommendation, taken under the owner's order to work autonomously. The public push of the release's bytes waits for the owner's explicit word.
 **Date:** 2026-12-30
 **Decision Makers:** the owner (each decision of section J)
 **Source:** the board folder ATHA-502, its child ATHA-503, and the prayer-times programme's handoff spec (`$HOME/repos/prayer-times/docs/bake/HANDOFF.md`)
@@ -228,7 +228,11 @@ The flag follows the widgets flags' pattern in `shared/flags.ts`, and it names i
 
 ### J. The ten owner decisions
 
-Each decision has the same five parts: the question, the options with their cost, one recommendation, the working answer and the step that consumes it first. The working answer is the session's recommendation under the owner's order to work without questions. It is not the owner's answer. No step builds on an open answer: the Needs first of every consuming row names row 58 DONE.
+Each decision has the same five parts: the question, the options with their cost, one recommendation, the answer and the step that consumes it first.
+
+**The delegation.** The owner's order of 2026-12-30 first asked the ten questions one at a time, and the owner wrote "Take no decision for me." The owner then ordered the session to work on its own, to ask nothing and to complete the tickets (owner order 2026-12-30, later that day). Under that order each answer is the recommendation, taken by the session on 2026-12-30. The owner can change any answer before its consuming step starts, at the cost the decision names.
+
+One act stays with the owner alone: the public push of the release's bytes (decision J1). Two owner orders stand against each other there. The integration needs the bytes in a repository, and the programme's law publishes nothing. So the bytes stay on a local lane until the owner gives that word.
 
 #### J1. The release files and the recipe ledger
 
@@ -241,7 +245,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** A. B breaks three standing orders: production builds on EAS, a stranger can deploy a clone, and `yarn validate` as the gate. A breaks none, with the owner's word. The licence of each line lives in the programme's store and rides in the ledger of Step 22.
 
-**Working answer:** A, open. **Consumed first by:** Step 3 (ATHA-505, row 60). **One-way door:** yes. No release byte is committed before the owner's word.
+**Answer:** A, by delegation on 2026-12-30. **Consumed first by:** Step 3 (ATHA-505, row 60). **One-way door:** the public push. Step 3 commits the bytes on the local lane `lane/release-integration`. That lane merges into `uat` and pushes only on the owner's explicit word.
 
 #### J2. How a user's place is chosen
 
@@ -255,7 +259,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** both. The ruling of 2026-10-09 says the app asks for a location permission, and the owner's aim is every country by the user's location. The picker is the route back after a refusal.
 
-**Working answer:** both, open. **Consumed first by:** Steps 14 and 17 (ATHA-516 and ATHA-519, rows 71 and 74).
+**Answer:** both, by delegation on 2026-12-30. **Consumed first by:** Steps 14 and 17 (ATHA-516 and ATHA-519, rows 71 and 74).
 
 #### J3. How a position becomes a country offline
 
@@ -268,7 +272,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** the boundary index, with the picker of J2 as its fallback. The zone index of section F is the same class of dependency: `@photostructure/tz-lookup` 11.8.0 (CC0-1.0, 88,016 bytes, no runtime dependency) is the measured candidate. `geo-tz` 8.1.9 is rejected: 74,179,650 bytes unpacked and four dependencies.
 
-**Working answer:** the index, open. **Consumed first by:** Step 14 (ATHA-516, row 71).
+**Answer:** the index, by delegation on 2026-12-30. **Consumed first by:** Step 14 (ATHA-516, row 71).
 
 #### J4. How a later release arrives
 
@@ -281,7 +285,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** with an app update. The programme is closed and its data is final.
 
-**Working answer:** an app update, open. **Consumed first by:** Step 3 (the vendoring command) and Step 24 (ATHA-526, row 81).
+**Answer:** an app update, by delegation on 2026-12-30. **Consumed first by:** Step 3 (the vendoring command) and Step 24 (ATHA-526, row 81).
 
 #### J5. The launch set
 
@@ -289,12 +293,12 @@ Each decision has the same five parts: the question, the options with their cost
 
 | Option | The cost |
 | --- | --- |
-| Every country, one launch | The launch waits on two programme changes (tickets K1 and K2). Five label classes. A picker with 240 names. |
+| Every country, one launch | The launch waits on two programme changes (tickets K1 and K2). Six labels (section E). A picker with 240 names. |
 | The 25 covered countries first | A second release cycle. A user in the other 215 countries keeps London's times. The covered countries still need the computed fallback for their 145 unscored recipe-prayers. |
 
 **Recommendation:** every country, one launch. It is the owner's stated aim and the folder's definition of done. The flag keeps the whole feature dark until the set is whole.
 
-**Working answer:** every country, open. **Consumed first by:** Steps 12, 13 and 17 (rows 69, 70 and 74).
+**Answer:** every country, by delegation on 2026-12-30. **Consumed first by:** Steps 12, 13 and 17 (rows 69, 70 and 74).
 
 #### J6. Which Asr a user sees
 
@@ -307,7 +311,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** the standard Asr at launch. London ships one Asr today: the binary never bakes the Hanafi column. Step 17 can propose the setting as a later item.
 
-**Working answer:** the standard Asr, open. **Consumed first by:** Steps 16 and 17 (rows 73 and 74).
+**Answer:** the standard Asr, by delegation on 2026-12-30. **Consumed first by:** Steps 16 and 17 (rows 73 and 74).
 
 #### J7. The form of the night-portion rules
 
@@ -318,9 +322,9 @@ Each decision has the same five parts: the question, the options with their cost
 | The programme's measured form | The programme measured it on 2026-12-14 on the best official line of 20 countries, and the handoff spec does not state it. One programme ticket states the form (K1). Step 12 waits on it. |
 | A form the owner names | The application carries a rule that no release was fitted against. |
 
-**Recommendation:** the programme's form, stated in the handoff spec. Until it is stated, Step 12 computes nothing at and above 45 degrees. An unsolved time is null, never a guess. Five stamp places sit at or above 48 degrees north, so the rule serves launch countries.
+**Recommendation:** the programme's form, stated in the handoff spec. Until it is stated, Step 12 computes nothing at and above 45 degrees. An unsolved time is null, never a guess. The rows for IS, NO, SE, FI and DK are `COMPUTED_FALLBACK`, and those countries lie at and above 45 degrees north.
 
-**Working answer:** the programme's form, open. **Consumed first by:** Step 12 (ATHA-514, row 69).
+**Answer:** the programme's form, by delegation on 2026-12-30. **Consumed first by:** Step 12 (ATHA-514, row 69). Step 12 waits on ticket K1 until the handoff spec states the form.
 
 #### J8. Whole or trimmed
 
@@ -333,7 +337,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** whole. Ticket K4 puts the measured share to the programme as a candidate for the next release. Step 21 reports the figures against any budget the owner sets.
 
-**Working answer:** whole, open. **Consumed first by:** Step 3 (row 60).
+**Answer:** whole, by delegation on 2026-12-30. **Consumed first by:** Step 3 (row 60).
 
 #### J9. The roll-out: the flag, the staged release and the version number
 
@@ -344,11 +348,11 @@ Each decision has the same five parts: the question, the options with their cost
 | The flag of section I | One variable in `.env.example`, two tests, and the flag's deletion after stability. |
 | A phased roll-out | The owner's action in each store console at each step. No code. |
 | 3.0.0 | A recorded owner order and an entry in `scripts/version-major-allowlist.json`. |
-| Without the flag | Every user of the store build sees the first launch question on the day the store releases. |
+| The alternative: no flag | Every user of the store build sees the first launch question on the day the store releases. |
 
 **Recommendation:** all three as section I writes them, with London as the default place.
 
-**Working answer:** as section I writes, open. **Consumed first by:** Step 16 (the flag, row 73) and Step 24 (row 81).
+**Answer:** as section I writes, by delegation on 2026-12-30. **Consumed first by:** Step 16 (the flag, row 73) and Step 24 (row 81).
 
 #### J10. A bar-failing prayer near the bar
 
@@ -358,7 +362,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 | The failures | Count | The record |
 | --- | --- | --- |
-| No score at all | 145 | 84 maghrib and 61 dhuhr. The monthly table holds the six fitted months only. |
+| No score at all | 145 | 84 maghrib and 61 dhuhr. 144 hold a monthly table with the six fitted months only. One holds a solar maghrib with no scored day. |
 | A score, within two minutes on every scored day | 9 | asr on 6 recipes (97.8 to 99.8 percent within one minute, worst 2 minutes) and fajr on 3 recipes (92.4 to 98.4 percent, worst 2 minutes). |
 | A score, far off on the worst day | 8 | fajr on 4 recipes and isha on 4 recipes. The worst day deviates by 5 to 1,358 minutes. |
 
@@ -369,7 +373,7 @@ Each decision has the same five parts: the question, the options with their cost
 
 **Recommendation:** keep the rule for the 153, and ask the programme for the second tier for the 9 (ticket K5). The application reads the tier from the release and never hardcodes a count.
 
-**Working answer:** the handoff's rule stands until the programme changes the record, open. **Consumed first by:** Steps 8, 16 and 20 (rows 65, 73 and 77).
+**Answer:** the handoff's rule stands, by delegation on 2026-12-30. Ticket K5 carries the question to the programme. **Consumed first by:** Steps 8, 16 and 20 (rows 65, 73 and 77).
 
 ### K. The programme-side tickets this design needs
 
@@ -387,9 +391,11 @@ The owner orders each ticket in the programme's repository. Nothing in this repo
 
 Row 58 is Step 1. Rows 59 to 81 are Steps 2 to 24, in step order. Each row names its board ticket, cites this record and carries its Needs first.
 
-The folder's law says two things in tension. A stage is a barrier: every step of a stage lands before the next stage plans. Two steps wait on a programme change: Step 13 (K2) and Step 22 (K3). The queue's law passes a BLOCKED row over.
+The folder's law says two things in tension. A stage is a barrier: every step of a stage lands before the next stage plans. Three steps wait on the programme: Step 12 (K1), Step 13 (K2) and Step 22 (K3). The queue's law passes a BLOCKED row over.
 
 The reading of this record: a step BLOCKED on a programme change does not hold the next stage's planning. Step 16 lands without Step 13, as its own Needs first says. Step 24 needs every row DONE, so each BLOCKED step lands before Step 24. This reading is the session's, and the owner can change it.
+
+**The lane.** Row 60 and every later row that needs the release's files run on the local lane `lane/release-integration`, off `uat`. `uat` carries no release byte before the owner's word on decision J1. The queue on `uat` names the lane in one line and leaves those rows to the lane's queue.
 
 ### M. The facts of Step 2: the seven deleted build scripts
 
@@ -405,9 +411,14 @@ Seven tracked files under `scripts/build/` are deleted on disk, and the deletion
 | `build-mock-ramadan.zsh` | 204 | The same, for another session. |
 | `devcheck.py` | 166 | The device check of one session, for one phone. It writes under the path of an older tree. |
 
-Where a build runs from today: nowhere by script. The directory is absent on disk. A build runs only through the raw `expo prebuild` and platform commands. Step 22 of the folder needs a documented build, and Step 24 needs it on both platforms.
+Where a build runs from today: nowhere by script. The directory is absent on disk. A build runs only through the raw `expo prebuild` and platform commands. Step 24 of the folder, the device proof, needs a documented build on both platforms.
 
-The recommendation to the owner for ATHA-504 has three parts. Restore the three scripts the law names, after a repair pass. Retire the three session files and the session check. Rewrite `BUILD.md` for today's code. The repair pass scrubs the team identifier, moves `aapt` to `aapt2`, and proves each script with `zsh -n` and one build.
+| Option | The cost |
+| --- | --- |
+| Restore | Three scripts need a repair pass before the law can name them again: the team identifier, the project id, the certificate digest, `aapt` to `aapt2`, and the statements of the API era in `BUILD.md`. Step 2 runs `zsh -n` on each. The ticket orders no build in Step 2, so each script's first proof build is Step 3's. |
+| Retire | One commit deletes the seven files. The Commands section of `AGENTS.md` then names the raw `expo prebuild` path. Every later step, Step 24 first, builds through raw commands, with no one-command build and no report file. The carried plan's words end: the tools no longer live only here. |
+
+The recommendation to the owner for ATHA-504 has three parts. Restore the three scripts the law names, after a repair pass. Retire the three session files and the session check. Rewrite `BUILD.md` for today's code.
 
 ## Consequences
 
@@ -421,7 +432,7 @@ The recommendation to the owner for ATHA-504 has three parts. Restore the three 
 ### Negative
 
 - The application grows by at least 18,925,686 bytes before compression (decision J8).
-- Two steps and two spec questions wait on the programme's repository (section K).
+- Three steps wait on the programme's repository: Steps 12, 13 and 22 (section K).
 - A user in the United Kingdom outside London's box leaves the London timetable after the update (section D).
 
 ### Neutral
@@ -445,7 +456,7 @@ The recommendation to the owner for ATHA-504 has three parts. Restore the three 
 ### `noaa-lp/1` for the computed fallback
 
 **Pros:** It imports nothing, so Step 12 needs no package.
-**Cons:** The low-precision class can not hold one minute without fitted margins.
+**Cons:** It is the low-precision class, and no measurement here shows that a raw fallback on it holds one minute.
 **Why Rejected:** The fallback claims one minute (the programme's fourth ruling) and has no margins.
 
 ## Related Decisions
@@ -459,4 +470,5 @@ The recommendation to the owner for ATHA-504 has three parts. Restore the three 
 
 | Date | Author | Change |
 | --- | --- | --- |
-| 2026-12-30 | the session that planned row 58 | Initial draft: the design record of Step 1, with the ten decisions open |
+| 2026-12-30 | the session that planned row 58 | Initial draft: the design record of Step 1 |
+| 2026-12-30 | the session that planned row 58 | The ten answers, by delegation under the owner's later order. The lane for the release's bytes. The fixes of the cold read |
