@@ -42,7 +42,7 @@ The owner then ordered the session to work on its own and to ask nothing (owner 
 
 ### 2.2 The executor must not decide
 
-The ten decisions of ATHA-502 section 7 are the owner's. Execution writes each one in section J of the ADR with five parts: the question, the options, one recommendation and the cost of each option, then the step that consumes it first. The answer field of each one reads "open".
+The ten decisions of ATHA-502 section 7 are the owner's. Execution writes each one in section J of the ADR. Each one has five parts: the question, the options with their cost, one recommendation, the working answer and the step that consumes it first. The answer field of each one reads "open".
 
 The session does not ask the ten questions, by the owner's order. They wait in the ADR and in the handoff.
 
@@ -52,7 +52,7 @@ Three situations stop work:
 | --- | --- |
 | A passage of the ADR needs a release byte, a position, a publisher's URL or one line's record | Stop. Rewrite the passage with the aggregate figure. |
 | The ADR needs a fact that the four sources do not hold | Stop. Record the fact as a programme-side ticket (ADR section K). Read nothing else there. |
-| A later step would build on an open answer | Stop. The Needs first of that row names row 58 DONE. |
+| A later step is about to build on an open answer | Stop. The Needs first of that row names row 58 DONE. |
 
 ## 3. Pre-flight
 
@@ -139,7 +139,7 @@ The checklist:
 - Change contract: the ADR carries sections A to M. A: the limits. B: the module layout. C: the path of the release. D: the serving ladder. E: the label vocabulary. F: the zone of a place. G: the engine of the computed fallback. H: the test strategy. I: the roll-out. J: the ten decisions. K: the programme-side tickets. L: the queue rows and the stage barrier. M: the facts of Step 2.
 - Green run: `node scripts/check-identifiers.js --file ai/adr/013/ADR.md`, then `yarn validate`.
 - Break script: `git checkout uat -- . && git clean -fd ai/adr/013` returns to the planned state.
-- Done when: each of the ten decisions carries its question, its options, one recommendation, the cost of each option, the open answer and the consuming step. Section M names each of the seven files.
+- Done when: each of the ten decisions carries its question, its options with their cost, one recommendation, the open answer and the consuming step. Section M names each of the seven files.
 
 ### Step 2: the queue rows
 
