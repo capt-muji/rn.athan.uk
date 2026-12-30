@@ -12,6 +12,33 @@ and session hygiene. This file carries only what is specific to Athan.uk.
    session-queue driver), `language-wave`, `writing-for-agents`. Load the matching
    skill instead of working from memory.
 
+## Writing standard
+
+ASD-STE100 (Simplified Technical English, Issue 9) binds every text an agent
+writes here (owner order 2026-12-30): replies, tickets and comments on the
+board, `PLAN.md`, `LOG.md`, `AUDIT.md`, ADRs, the README and other documents,
+commit subjects and code comments. The global AGENTS.md carries the full
+rules. The rules that bind most stand here so that they hold in any harness:
+
+- One word has one meaning, and one thing has one name. Technical names and
+  technical verbs of this repository are approved (the read point, the queue
+  row, the mock build).
+- Verbs: the infinitive, the imperative, the simple present, the simple
+  past, the simple future with "will". Modals: "can", "must", "will" only.
+  No "-ing" form as a verb. Active voice.
+- An instruction uses the imperative, gives one instruction and has a
+  maximum of 20 words. A description has a maximum of 25 words. A paragraph
+  has a maximum of six sentences and one topic.
+- Keep the articles. A noun cluster has a maximum of three words. Put a
+  condition first. Spelling is American English.
+- ASCII punctuation. No contraction, no idiom, no closer, no emphasis word.
+
+Exceptions, verbatim: quoted output, code, paths, diffs, identifiers,
+user-facing copy (it follows the locale catalog and the owner's approved
+wording) and quoted owner words. A typed commit subject keeps its type and
+its ticket key (`fix(widgets): ATHA-501 ...`). History is not rewritten: a
+passage comes into the standard when a session edits it for another reason.
+
 ## Tool routing
 
 Reach for these without being asked.
