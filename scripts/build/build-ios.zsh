@@ -1,5 +1,7 @@
 #!/bin/zsh
 : "${ATHAN_BUNDLE_ID:?set locally - the real bundle id is never committed}"
+: "${ATHAN_TEAM_ID:?set locally - the team id is never committed}"
+: "${ATHAN_EAS_PROJECT_ID:?set locally - the project id is never committed}"
 # build-ios.zsh <commit-or-branch> <out.app> <env:local|prod>
 #
 # Release iOS build of Athan from any commit of $HOME/repos/rn.athan.uk: its own detached
@@ -20,7 +22,7 @@ REPO=$HOME/repos/rn.athan.uk
 SWEEP=$HOME/athan-build
 WT=${IOS_WT:-$SWEEP/worktrees/ios-build}
 DD=$SWEEP/worktrees/.tmp-ios-dd
-TEAM=9V3WAU9Z54
+TEAM=$ATHAN_TEAM_ID
 REF=$1
 OUT=${2:A}
 ENVKIND=${3:-local}
@@ -51,7 +53,7 @@ if [[ -n ${IOS_SUFFIX:-} ]]; then
   GROUP=group.${ATHAN_BUNDLE_ID}.$IOS_SUFFIX
 fi
 export EXPO_APP_ID=${ATHAN_BUNDLE_ID} EXPO_BUNDLE_ID=${ATHAN_BUNDLE_ID} \
-  EXPO_APP_GROUP=$GROUP EXPO_EAS_PROJECT_ID=feadd49a-8467-4860-95c5-8ae0c8bc119b \
+  EXPO_APP_GROUP=$GROUP EXPO_EAS_PROJECT_ID=$ATHAN_EAS_PROJECT_ID \
   EXPO_PUBLIC_ANDROID_PACKAGE=${ATHAN_BUNDLE_ID} EXPO_PUBLIC_IOS_BUNDLE_ID=${ATHAN_BUNDLE_ID} \
   EXPO_PUBLIC_IOS_WIDGETS=1
 
